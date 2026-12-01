@@ -51,6 +51,11 @@ function fitCamera() {
   camera.fov = aspect < 1.5
     ? Math.min(60, THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(20)) * 1.5 / aspect)))
     : 40;
+  // 桌面版：場景略為縮小並偏左，避開左側工具列與右側資訊卡
+  const wide = innerWidth > 720;
+  camera.zoom = wide ? THREE.MathUtils.clamp((innerWidth - 600) / (1.05 * Math.min(innerHeight, innerWidth / 1.5)), 0.6, 1) : 1;
+  if (wide) camera.setViewOffset(innerWidth, innerHeight, 76, -0.035 * innerHeight, innerWidth, innerHeight);
+  else camera.clearViewOffset();
   camera.updateProjectionMatrix();
 }
 function viewPos(key) {
@@ -235,9 +240,19 @@ function select(obj) {
   document.getElementById('cardSize').textContent = `寬 ${f.size.w} × 深 ${f.size.d} × 高 ${f.size.h} 公分`;
   document.getElementById('cardMat').textContent = f.mat;
   document.getElementById('sofaColors').hidden = key !== 'Sofa';
+  compareBtn.setAttribute('aria-pressed', compared.has(key));
   card.hidden = false;
 }
 document.getElementById('cardClose').addEventListener('click', () => select(null));
+
+/* 加入比較：每件家具各自記錄，點一下切換 */
+const compareBtn = document.getElementById('compareBtn');
+const compared = new Set();
+compareBtn.addEventListener('click', () => {
+  const key = selected.userData.furnitureKey;
+  if (!compared.delete(key)) compared.add(key);
+  compareBtn.setAttribute('aria-pressed', compared.has(key));
+});
 
 /* 沙發換色 */
 function buildSwatches() {
@@ -269,7 +284,7 @@ function segmented(id, attr, onPick) {
   el.addEventListener('click', (ev) => {
     const b = ev.target.closest('button');
     if (!b) return;
-    el.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+    el.querySelectorAll('button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
     onPick(b.dataset[attr]);
   });
 }
