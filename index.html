@@ -54,6 +54,10 @@
       <span class="label">沙發色票</span>
       <div class="swatches" id="swatches"></div>
     </div>
+    <button id="compareBtn" class="compare" aria-pressed="false">
+      <span class="off"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3 L8 13 M3 8 L13 8"/></svg>加入比較</span>
+      <span class="added"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 L6.5 12 L13 4.5"/></svg>已加入<span class="desktop-only">比較</span></span>
+    </button>
     <p class="hint">點選場景中其他家具即可切換資訊</p>
   </aside>
 
@@ -61,25 +65,25 @@
   <nav class="panel" aria-label="場景設定">
     <div class="group">
       <span class="label">視角</span>
-      <div class="seg" id="views">
-        <button data-view="overview" class="on">全景</button>
-        <button data-view="top">俯視平面</button>
-        <button data-view="sofa">沙發視角</button>
+      <div class="seg" id="views" role="group" aria-label="視角">
+        <button data-view="overview" class="on" aria-pressed="true">全景</button>
+        <button data-view="top" aria-pressed="false">俯視平面</button>
+        <button data-view="sofa" aria-pressed="false">沙發視角</button>
       </div>
     </div>
     <div class="group">
       <span class="label">地板</span>
-      <div class="seg" id="floors">
-        <button data-floor="oak" class="on">淺橡木</button>
-        <button data-floor="walnut">胡桃木</button>
-        <button data-floor="stone">灰色石材</button>
+      <div class="seg" id="floors" role="group" aria-label="地板">
+        <button data-floor="oak" class="on" aria-pressed="true">淺橡木</button>
+        <button data-floor="walnut" aria-pressed="false">胡桃木</button>
+        <button data-floor="stone" aria-pressed="false">灰色石材</button>
       </div>
     </div>
     <div class="group">
       <span class="label">光線</span>
-      <div class="seg" id="daynight">
-        <button data-mode="day" class="on">白天</button>
-        <button data-mode="night">夜晚</button>
+      <div class="seg" id="daynight" role="group" aria-label="光線">
+        <button data-mode="day" class="on" aria-pressed="true">白天</button>
+        <button data-mode="night" aria-pressed="false">夜晚</button>
       </div>
     </div>
   </nav>

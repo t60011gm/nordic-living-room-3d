@@ -12,6 +12,8 @@
   --on-accent: #ffffff;
   --accent-text: #4f6459;
   --accent-soft: #e5ebe6;
+  --accent-strong: #3b4c43;
+  --pill-line: #e1e5e0;
   --dot-ring: rgba(43, 47, 44, 0.12);
   --shadow: 0 12px 40px rgba(43, 47, 44, 0.08);
   --shadow-sheet: 0 -8px 32px rgba(43, 47, 44, 0.06);
@@ -31,6 +33,8 @@ body.night {
   --on-accent: #142019;
   --accent-text: #a9c2b2;
   --accent-soft: #2f3a33;
+  --accent-strong: #c4d6ca;
+  --pill-line: #3a413c;
   --dot-ring: rgba(255, 255, 255, 0.16);
   --shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
   --shadow-sheet: 0 -8px 32px rgba(0, 0, 0, 0.3);
@@ -128,8 +132,9 @@ body.hovering canvas { cursor: pointer; }
 .card dt { font-size: 12px; font-weight: 500; letter-spacing: .08em; color: var(--muted); }
 .card dd { margin: 0; font-size: 14px; line-height: 1.6; }
 .card dd + dt { margin-top: 16px; }
+.card #cardMat { margin-top: 2px; }
 .card #cardSize { font-size: 15px; font-weight: 500; letter-spacing: .04em; }
-.card .hint { margin: 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.card .hint { margin: -12px 0 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
 
 /* 沙發色票 */
 .swatch-group { position: relative; padding-top: 24px; border-top: 1px solid var(--line); }
@@ -137,19 +142,33 @@ body.hovering canvas { cursor: pointer; }
   display: block; margin-bottom: 14px;
   font-size: 12px; font-weight: 500; line-height: 20px; letter-spacing: .08em; color: var(--muted);
 }
-.swatches { display: flex; gap: 11px; }
+.swatches { display: flex; gap: 12px; }
 .swatch {
   position: relative; display: block;
-  width: 48px; height: 48px; padding: 4px;
+  width: 47.2px; height: 48px; padding: 4px 3.6px;   /* 5 個加間距剛好填滿卡片 */
   border: 2px solid transparent; border-radius: 50%;
   background-clip: content-box !important;   /* 色點 36px，外圈留給選取框 */
   cursor: pointer;
 }
-.swatch::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--dot-ring); }
+.swatch::after { content: ""; position: absolute; inset: 4px 3.6px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--dot-ring); }
 .swatch.on { border-color: var(--accent); }
 /* 只顯示目前選取的顏色名稱，放在標題列右側 */
 .swatch-name { display: none; position: absolute; right: 0; top: 24px; font-size: 14px; font-weight: 500; line-height: 20px; }
 .swatch.on + .swatch-name { display: block; }
+
+/* 加入比較 */
+.compare {
+  flex: none; height: 48px; padding: 0;
+  border: 1px solid var(--accent); border-radius: 12px;
+  background: var(--accent); color: var(--on-accent);
+  font-size: 15px; font-weight: 500; letter-spacing: .06em; cursor: pointer;
+}
+.compare > span { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.compare .desktop-only { margin-left: -8px; }
+.compare .added, .compare[aria-pressed="true"] .off { display: none; }
+.compare[aria-pressed="true"] .added { display: flex; }
+.compare[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-strong); }
+.compare[aria-pressed="true"] svg { color: var(--accent-text); }
 
 #loading {
   position: fixed; inset: 0; display: grid; place-items: center;
@@ -187,6 +206,7 @@ body.hovering canvas { cursor: pointer; }
   .info p { margin-top: 2px; font-size: 13px; }
   .course-link { right: 20px; top: 29px; padding: 0 14px 0 10px; gap: 8px; font-size: 13px; letter-spacing: 0; }
   .course-link .play { width: 22px; height: 22px; }
+  .course-link .play svg { width: 9px; height: 9px; }
 
   /* 底部面板 */
   .sheet {
@@ -201,16 +221,25 @@ body.hovering canvas { cursor: pointer; }
   }
 
   .card {
-    position: static; width: auto; max-height: 46vh; padding: 2px 20px 0; gap: 12px;
+    position: relative; right: auto; top: auto; width: auto; max-height: 46vh; padding: 2px 20px 0; gap: 12px;
     background: none; border-radius: 0; box-shadow: none;
   }
   .card::after { content: ""; flex: none; height: 1px; background: var(--line); margin-bottom: 12px; }
-  .card-head { align-items: center; }
-  .card-name { flex-direction: row; align-items: center; gap: 10px; }
+  .card-head { align-items: center; min-height: 40px; }
+  .card-name { flex-flow: row wrap; align-items: center; gap: 4px 10px; padding-right: 118px; }
   .card .en { align-self: center; letter-spacing: 0; }
   .card h2 { font-size: 19px; }
-  .close { margin: 0 -14px 0 0; }
+  .close { margin: -2px -14px -2px 0; }
+  /* 手機版：比較按鈕放在標題列，關閉鈕左邊 */
+  .compare {
+    position: absolute; top: 2px; right: 54px; height: 40px; padding: 0 14px 0 12px;
+    border-radius: 20px; font-size: 13px; letter-spacing: 0; white-space: nowrap;
+  }
+  .compare > span { gap: 6px; }
+  .compare svg { width: 14px; height: 14px; }
+  .compare .desktop-only { display: none; }
   .card dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 10px; }
+  .card #cardMat { margin-top: 0; }
   .card dt, .card dd, .card #cardSize { font-size: 13px; line-height: 1.6; letter-spacing: 0; }
   .card dt { font-weight: 400; white-space: nowrap; }
   .card dd + dt { margin-top: 0; }
@@ -219,7 +248,8 @@ body.hovering canvas { cursor: pointer; }
   .swatch-group { padding: 0; border: 0; }
   .swatch-group .label { display: none; }
   .swatches { gap: 4px; }
-  .swatch { width: 44px; height: 44px; }
+  .swatch { width: 44px; height: 44px; padding: 4px; }
+  .swatch::after { inset: 4px; }
   .swatch-name { top: 0; font-size: 13px; line-height: 44px; }
 
   /* 可左右滑動的膠囊列 */
@@ -231,7 +261,8 @@ body.hovering canvas { cursor: pointer; }
   }
   .panel::-webkit-scrollbar { display: none; }
   .group { flex: none; flex-direction: row; align-items: center; gap: 6px; }
-  .group + .group::before { width: 1px; height: 20px; margin: 0 6px 0 2px; background: var(--border); }
+  .group + .group::before { width: 1px; height: 20px; margin: 0 6px 0 2px; background: var(--pill-line); }
+  .panel::after { content: ""; flex: none; width: 12px; height: 1px; }
   .group .label { padding: 0; margin-right: 2px; white-space: nowrap; }
   .seg { flex-direction: row; gap: 6px; padding: 0; background: none; border-radius: 0; }
   .seg button {
