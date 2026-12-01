@@ -35,8 +35,8 @@ const VIEWS = {
 };
 
 /* ========== 基本場景 ========== */
-const DAY_BG = new THREE.Color(0xeef0ec);
-const NIGHT_BG = new THREE.Color(0x1d222b);
+const DAY_BG = new THREE.Color(0xeceee9);
+const NIGHT_BG = new THREE.Color(0x171a18);
 
 const scene = new THREE.Scene();
 scene.background = DAY_BG.clone();
@@ -232,7 +232,7 @@ function select(obj) {
   const f = FURNITURE[key];
   document.getElementById('cardTitle').textContent = f.zh;
   document.getElementById('cardEn').textContent = key;
-  document.getElementById('cardSize').textContent = `${f.size.w} × ${f.size.d} × ${f.size.h} 公分`;
+  document.getElementById('cardSize').textContent = `寬 ${f.size.w} × 深 ${f.size.d} × 高 ${f.size.h} 公分`;
   document.getElementById('cardMat').textContent = f.mat;
   document.getElementById('sofaColors').hidden = key !== 'Sofa';
   card.hidden = false;

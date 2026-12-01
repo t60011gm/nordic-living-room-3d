@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>北歐風客廳｜3D 互動展示</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="style.css">
   <script type="importmap">
   {
@@ -16,30 +19,46 @@
 </head>
 <body>
   <header class="info">
-    <h1>北歐風客廳｜3D 互動展示</h1>
-    <p>拖曳旋轉・滾輪縮放・點選家具看資訊</p>
-    <a class="course-link" href="course.html">▶ 教學影片與講義</a>
+    <div class="eyebrow">3D 互動展示</div>
+    <h1>北歐風客廳<span class="desktop-only">提案</span></h1>
+    <p class="desktop-only">拖曳旋轉　滾輪縮放　點選家具看資訊</p>
+    <p class="mobile-only">單指旋轉　雙指縮放　輕點家具看資訊</p>
   </header>
 
+  <a class="course-link" href="course.html">
+    <span class="play"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10"><path d="M2.5 1.5 L8.5 5 L2.5 8.5 Z" fill="currentColor"/></svg></span>
+    教學影片與講義
+  </a>
+
+  <!-- 手機版為底部面板；桌面版卡片與工具列各自定位 -->
+  <div class="sheet">
+
   <!-- 家具資訊卡 -->
-  <aside id="card" class="card" hidden>
-    <button id="cardClose" class="close" aria-label="關閉">×</button>
-    <h2 id="cardTitle"></h2>
-    <p id="cardEn" class="en"></p>
+  <aside id="card" class="card" aria-label="家具資訊" hidden>
+    <div class="card-head">
+      <div class="card-name">
+        <span id="cardEn" class="en"></span>
+        <h2 id="cardTitle"></h2>
+      </div>
+      <button id="cardClose" class="close" aria-label="關閉資訊卡">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3 L13 13 M13 3 L3 13"/></svg>
+      </button>
+    </div>
     <dl>
-      <dt>尺寸（寬 × 深 × 高）</dt>
+      <dt>尺寸</dt>
       <dd id="cardSize"></dd>
       <dt>材質</dt>
       <dd id="cardMat"></dd>
     </dl>
     <div id="sofaColors" class="swatch-group" hidden>
-      <span class="label">布料顏色</span>
+      <span class="label">沙發色票</span>
       <div class="swatches" id="swatches"></div>
     </div>
+    <p class="hint">點選場景中其他家具即可切換資訊</p>
   </aside>
 
   <!-- 控制面板 -->
-  <nav class="panel">
+  <nav class="panel" aria-label="場景設定">
     <div class="group">
       <span class="label">視角</span>
       <div class="seg" id="views">
@@ -64,6 +83,8 @@
       </div>
     </div>
   </nav>
+
+  </div>
 
   <div id="loading">模型載入中…</div>
   <script type="module" src="main.js"></script>
